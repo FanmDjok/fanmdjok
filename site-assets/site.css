@@ -453,7 +453,13 @@ html:not(.js) [data-billing-toggle],html:not(.js) [data-currency-toggle]{visibil
 .kz-panel fieldset{border:0;padding:0;margin:0 0 12px}
 .kz-cat{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
 .kz-lien{font:inherit;background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;padding:0}
-@media (max-width:560px){.kz-actions{grid-template-columns:1fr}}
+/* Téléphone : le bandeau reste à trois boutons côte à côte, plus compacts, pour ne pas masquer la moitié de l'écran. */
+@media (max-width:560px){
+  .kz-consent{left:8px;right:8px;bottom:8px;padding:12px 12px;font-size:.85rem;border-radius:14px}
+  .kz-consent p{margin:0 0 10px;line-height:1.45}
+  .kz-actions{gap:8px}
+  .kz-btn{min-height:44px;padding:8px 6px;font-size:.85rem;border-radius:10px}
+}
 
 /* Achat direct : panneau sous les formules */
 .checkout-panel { margin-top: 28px; max-width: 560px; }

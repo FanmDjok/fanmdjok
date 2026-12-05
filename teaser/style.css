@@ -16,7 +16,14 @@ header{padding:20px 0}
 .logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--bleu);color:#fff;font-weight:900}
 main{padding:24px 0 48px}
 .hero{display:grid;gap:28px}
-@media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}}
+@media(min-width:860px){
+  .hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}
+  /* Bureau : texte et formulaire à gauche, guide à droite, les deux colonnes équilibrées. */
+  .hero > .entree{display:contents}
+  .hero .intro{grid-column:1;grid-row:1}
+  .hero form{grid-column:1;grid-row:2}
+  .hero .vignette{grid-column:2;grid-row:1 / span 2;align-self:center}
+}
 h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 16px;font-weight:900}
 .intro{background:var(--nuit);color:#ffffff;border-radius:18px;padding:24px 22px}
 .intro h1{color:#ffffff}
