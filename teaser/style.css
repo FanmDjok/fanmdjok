@@ -59,3 +59,4 @@ footer nav{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}
 .vignette figcaption{margin-top:14px;font-size:.92rem;color:var(--muted)}
 .msg:empty{display:none}
 .hero>div{display:grid;gap:20px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
