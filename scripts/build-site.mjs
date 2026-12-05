@@ -95,7 +95,7 @@ write("_redirects", `/app/*  /app/  200\n${redirections}\n`);
 
 // Teaser (kazonly.com jusqu'au lancement) : copié dans _teaser, servi par functions/_middleware.ts selon l'hôte.
 const TEASER = "teaser";
-for (const entree of ["index.html", "style.css", "app.js", "merci", "confidentialite", "mentions-legales", "img", "fonts", "guide"]) {
+for (const entree of ["index.html", "style.css", "app.js", "merci", "merci-inscription", "confidentialite", "mentions-legales", "img", "fonts", "guide"]) {
   const source = path.join(TEASER, entree);
   if (fs.existsSync(source)) fs.cpSync(source, path.join(DIST, "_teaser", entree), { recursive: true });
 }

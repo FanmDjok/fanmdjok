@@ -36,7 +36,7 @@
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: email, territoire: document.getElementById("territoire").value, consent: consent, turnstileToken: token })
     }).then(function (r) {
-      if (r.ok) { window.location.assign("/merci/"); return; }
+      if (r.ok) { window.location.assign("/merci-inscription/"); return; }
       if (r.status === 503) throw new Error("L'inscription n'est pas encore ouverte, ou la vérification est momentanément indisponible. Réessayez dans un instant.");
       if (r.status === 429) throw new Error("Trop de demandes pour le moment. Réessayez dans une minute.");
       if (r.status === 403) throw new Error("La vérification a expiré. Validez-la à nouveau puis réessayez.");
