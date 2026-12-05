@@ -90,3 +90,6 @@ STRIPE_PRICE_INVESTISSEUR_YEARLY_XPF=price_1UfvOb8mMdKNLKBfCEGw41sO
 
 ### Mode réel
 À renseigner une fois le compte vérifié : mêmes 12 variables avec les nouveaux identifiants, `STRIPE_SECRET_KEY` en `sk_live_…`, et un nouvel endpoint de webhook sur `https://kazonly.com/api/stripe-webhook`.
+
+
+Dernier redéploiement de production : 5 décembre 2026 (variables Brevo de la liste d'attente).
