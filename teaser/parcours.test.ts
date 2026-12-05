@@ -22,7 +22,7 @@ describe("parcours d'inscription en deux pages", () => {
   it("la page finale /merci/ annonce la confirmation et garde le téléchargement", () => {
     const page = lire("merci/index.html");
     expect(page).toContain("Inscription confirmée.");
-    expect(page).toContain("Votre guide est en route.");
+    expect(page).toContain("Votre guide est prêt");
     expect(page).not.toContain("arrive dans votre boîte mail");
     expect(page).toContain("download");
   });
