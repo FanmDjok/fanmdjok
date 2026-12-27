@@ -22,6 +22,7 @@
         "Simulateurs rentabilité, cash-flow et crédit",
         "Euro ou franc Pacifique selon le territoire"
       ],
+      "bientot": [],
       "xpf": {
         "monthly": 1100,
         "yearly": 11000
@@ -46,9 +47,9 @@
         "Rendement net, financement et répartition des dépenses",
         "Projections du patrimoine à 5, 10, 15 et 20 ans",
         "Simulateurs avancés (vacance, gestion, charges)",
-        "Support par e-mail",
-        "Relances programmées (bientôt)"
+        "Support par e-mail"
       ],
+      "bientot": ["Relances programmées"],
       "xpf": {
         "monthly": 2300,
         "yearly": 23000
@@ -69,9 +70,9 @@
         "Tout ce qui est inclus dans Propriétaire",
         "Vue consolidée du portefeuille, devise par devise",
         "Classement des biens par score",
-        "Support prioritaire par e-mail",
-        "Plusieurs utilisateurs et accès comptable (bientôt)"
+        "Support prioritaire par e-mail"
       ],
+      "bientot": ["Plusieurs utilisateurs et accès comptable"],
       "xpf": {
         "monthly": 4700,
         "yearly": 47000
@@ -83,7 +84,7 @@
     "tagline": "Pour les agences, gestionnaires et gros portefeuilles",
     "features": [
       "Nombre de biens sur mesure",
-      "Multi-utilisateurs et rôles (bientôt)",
+      "Bientôt disponible : multi-utilisateurs et rôles",
       "Import de vos données existantes",
       "Accompagnement à la mise en place",
       "Support dédié",

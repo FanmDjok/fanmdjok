@@ -1,4 +1,4 @@
-import { TURNSTILE_SITE_KEY, SIGNUP_FREE, freeMonths, fmtPrice, abs, breadcrumbLd, cfg, crumbs, esc, faqHtml, faqLd, fmtXpf, img, page, plansData, SIGNUP, territories, val } from "./layout.mjs";
+import { NEWSLETTER_OUVERTE, TURNSTILE_SITE_KEY, SIGNUP_FREE, freeMonths, fmtPrice, abs, breadcrumbLd, cfg, crumbs, esc, faqHtml, faqLd, fmtXpf, img, page, plansData, SIGNUP, territories, val } from "./layout.mjs";
 import { colonnes, lignesMatrice } from "./formules.mjs";
 
 import fs from "node:fs";
@@ -36,7 +36,7 @@ const FAQ_TARIFS = [
   ["Quelle différence entre Essentiel et Propriétaire ?",
     "Essentiel couvre le suivi des loyers, des dépenses, les quittances, les relances et les simulateurs de base, jusqu'à 5 biens. Propriétaire ajoute la fiscalité par territoire (micro ou réel), le score de santé, le rendement net, les projections à 5, 10, 15 et 20 ans et les simulateurs avancés, jusqu'à 15 biens."],
   ["Que comprend l'offre Investisseur, en plus de Propriétaire ?",
-    `Jusqu'à ${plans[2].maxProperties} biens, une vue consolidée du portefeuille devise par devise et le classement des biens par score. La fonction « plusieurs utilisateurs et accès comptable » est en préparation (bientôt).`],
+    `Jusqu'à ${plans[2].maxProperties} biens, une vue consolidée du portefeuille devise par devise et le classement des biens par score. La fonction « plusieurs utilisateurs et accès comptable » n'est pas encore disponible : elle n'est pas incluse dans l'abonnement aujourd'hui.`],
   ["Les prix incluent-ils la TVA ?",
     `Les prix sont affichés toutes taxes comprises. ${cfg.tvaMention ? cfg.tvaMention + "." : ""}`],
   ["Quelle différence entre le tarif mensuel et le tarif annuel ?",
@@ -236,7 +236,7 @@ export function home() {
   <div class="feat-row">
     <div class="feat-txt">
       <h3>Des repères par territoire, avec leur source.</h3>
-      <p>Cyclones, indices de loyer, diagnostics : chaque repère renverra vers le texte officiel qui le fonde. (bientôt)</p>
+      <p><b>Bientôt disponible :</b> cyclones, indices de loyer, diagnostics. Chaque repère renverra vers le texte officiel qui le fonde.</p>
       <a class="link-u" href="/outre-mer/">Voir les territoires</a>
     </div>
     <div class="feat-card">
@@ -285,7 +285,7 @@ export function home() {
   <p><a href="/faq/">Voir toutes les questions →</a></p>
 </div></section>
 
-<section class="newsletter" aria-labelledby="nl-title"><div class="wrap">
+${NEWSLETTER_OUVERTE ? `<section class="newsletter" aria-labelledby="nl-title"><div class="wrap">
   <h2 id="nl-title">Les règles changent. Vous serez prévenu.</h2>
   <p class="lead">Une lettre par mois : lois, indices et obligations qui évoluent dans votre territoire, et les nouveautés de KAZONLY.</p>
   <form class="nl-form" id="newsletter-form" novalidate>
@@ -296,7 +296,7 @@ export function home() {
     <button class="btn btn-amber" type="submit">Recevoir la veille</button>
   </form>
   <p class="err" id="newsletter-msg" role="status" aria-live="polite"></p>
-</div></section>
+</div></section>` : ""}
 
 <section class="final-band"><div class="wrap">
   <h2>Prêt à suivre votre premier bien ?</h2>
@@ -400,6 +400,7 @@ export function pricing() {
       <p class="price"><span data-m data-e>${p.monthly} €<small>/mois</small></span><span data-y data-e hidden>${fmtPrice(p.yearly)} €<small>/an</small></span></p>
       <p class="fine"><span data-m data-e>ou ${fmtPrice(p.yearly)} € par an (${freeMonths} mois offerts)</span><span data-y data-e hidden>soit ${fmtPrice(Math.round(p.yearly / 12 * 100) / 100)} €/mois</span></p>
       <ul>${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+      ${p.bientot.length ? `<p class="fine"><b>Pas encore inclus, à venir :</b> ${p.bientot.map(esc).join(", ")}.</p>` : ""}
       <p class="fine essai-note">14 jours offerts, carte demandée, aucun débit pendant l'essai.</p>
       <button type="button" class="btn ${p.highlight ? "btn-primary" : "btn-ghost"} btn-block" data-checkout="${p.id}" data-name="${esc(p.name)}">S'abonner à ${esc(p.name)}</button>
     </div>`).join("");

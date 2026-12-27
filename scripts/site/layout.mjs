@@ -174,4 +174,6 @@ ${cfWebAnalyticsToken()}</body>
 }
 
 /** Clé de site Turnstile (publique) : lue depuis TURNSTILE_SITE_KEY au build. Jamais le secret. Vide = formulaires désactivés. */
-export const TURNSTILE_SITE_KEY = /^0x[A-Za-z0-9_-]{10,}$/.test((process.env.TURNSTILE_SITE_KEY || "").trim()) ? process.env.TURNSTILE_SITE_KEY.trim() : "";
+// Veille par e-mail : masquée tant que la liste Brevo « Veille » et sa variable BREVO_LIST_ID_VEILLE ne sont pas créées.
+export const NEWSLETTER_OUVERTE = false;
+export const TURNSTILE_SITE_KEY =/^0x[A-Za-z0-9_-]{10,}$/.test((process.env.TURNSTILE_SITE_KEY || "").trim()) ? process.env.TURNSTILE_SITE_KEY.trim() : "";

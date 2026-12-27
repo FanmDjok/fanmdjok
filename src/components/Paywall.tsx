@@ -67,6 +67,7 @@ export default function Paywall({ hasSubscriptionRecord, onFree }: { hasSubscrip
               </div>
               <p className="text-sm text-muted">{p.tagline}</p>
               <ul className="mt-3 space-y-1 text-sm">{p.features.map((f) => <li key={f}>• {f}</li>)}</ul>
+              {p.bientot.length > 0 && <p className="mt-1 text-xs text-muted">Pas encore inclus, à venir : {p.bientot.join(", ")}.</p>}
               <Btn className="mt-4 w-full" variant={chosen ? "primary" : "ghost"} disabled={busy !== null || !startNow} onClick={() => go(p.id as PlanId)}>
                 {busy === p.id ? "Redirection…" : hasSubscriptionRecord ? `Choisir ${p.name}` : `S'abonner à ${p.name}`}
               </Btn>
