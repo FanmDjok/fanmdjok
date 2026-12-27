@@ -1,7 +1,7 @@
 {
   "xpfPerEur": 119.3317,
   "annualMonthsFree": 2,
-  "_commentaire": "Source unique des formules : site vitrine, tableau comparatif et tests. niveau = profondeur d'analyse dans l'application (1 base, 2 avancée, 3 portefeuille). Aucun essai gratuit : la formule Gratuite sert d'essai.",
+  "_commentaire": "Source unique des formules : site vitrine, tableau comparatif et tests. niveau = profondeur d'analyse dans l'application (1 base, 2 avancée, 3 portefeuille). La formule Gratuite reste sans limite de durée. Les formules payantes offrent 14 jours d'essai, une seule fois par compte (ESSAI_JOURS dans server/checkout.ts).",
   "plans": [
     {
       "id": "essentiel",

@@ -494,7 +494,8 @@ const FISCAL = {
 };
 
 const prep = (t) => `${t.article === "en" ? "en" : "à"} ${t.label}`;
-const devise = (t) => (t.currency === "EUR" ? "l'euro (€)" : "le franc Pacifique (XPF)");
+// Complément de « en » : « en l'euro (€) », « en franc Pacifique (XPF) ».
+const devise = (t) => (t.currency === "EUR" ? "l'euro (€)" : "franc Pacifique (XPF)");
 
 export function hub() {
   const block = (t, i) => {
@@ -572,7 +573,7 @@ ${crumbs(crumbItems)}
     <ul class="art-places">${TC[t.id].lieux.map(([n, d]) => `<li><b>${esc(n)}</b><span>${esc(d)}</span></li>`).join("")}</ul>
     <h2 id="louer">Louer et investir ${prep(t)}</h2>
     <p>${esc(TC[t.id].louer)}</p>
-    <p>KAZONLY aide les propriétaires bailleurs ${prep(t)} à suivre leurs loyers, leurs dépenses et leurs biens en ${devise(t)}, sans tableur et sans mélange de devises.</p>
+    ${TC[t.id].louer.includes("KAZONLY") ? "" : `<p>KAZONLY aide les propriétaires bailleurs ${prep(t)} à suivre leurs loyers, leurs dépenses et leurs biens en ${devise(t)}, sans tableur et sans mélange de devises.</p>`}
     <div class="cta-row"><a class="btn btn-primary" href="${SIGNUP_FREE}">Créer mon compte gratuit</a><a class="btn btn-ghost" href="/tarifs/">Voir les tarifs</a></div>
   </div>
 </article>
@@ -583,7 +584,7 @@ ${crumbs(crumbItems)}
     <div class="card"><h3>Devise</h3><p class="muted">${t.currency === "EUR" ? "Euro (€), avec centimes." : "Franc Pacifique (XPF), affiché sans décimales. Jamais additionné à des euros."}</p></div>
     <div class="card"><h3>Adresse et code postal</h3><p class="muted">Quatre champs distincts ; ${fixed ? `code postal unique ${t.postal}` : `code postal en ${t.postal}xx contrôlé`} automatiquement.</p></div>
     <div class="card"><h3>Téléphone</h3><p class="muted">Indicatif ${t.phone} pré-rempli pour vos locataires.</p></div>
-    <div class="card"><h3>Types de location</h3><p class="muted">Location nue, meublée, meublé de tourisme classé ou non classé, avec tarif par nuit pour la saisonnier.</p></div>
+    <div class="card"><h3>Types de location</h3><p class="muted">Location nue, meublée, meublé de tourisme classé ou non classé, avec tarif par nuit pour la location saisonnière.</p></div>
   </div>
   <dl class="facts">
     <div><dt>Territoire</dt><dd>${esc(t.label)}</dd></div>
